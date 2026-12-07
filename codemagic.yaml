@@ -10,18 +10,20 @@ workflows:
     cache:
       cache_paths:
         - ~/.pub-cache
-        - ios/Pods
     scripts:
       - name: Get Flutter packages
-        script: flutter pub get
+        script: |
+          flutter precache --ios
+          flutter pub get
       - name: Static analysis
         script: flutter analyze
       - name: Run Flutter unit and widget tests
         script: flutter test
-      - name: Install CocoaPods dependencies
+      - name: Install CocoaPods dependencies cleanly
         script: |
           cd ios
-          pod install
+          rm -rf Pods Podfile.lock
+          pod install --repo-update
       - name: Build unsigned iOS app
         script: flutter build ios --release --no-codesign
     artifacts:
@@ -44,14 +46,16 @@ workflows:
     cache:
       cache_paths:
         - ~/.pub-cache
-        - ios/Pods
     scripts:
       - name: Get Flutter packages
-        script: flutter pub get
-      - name: Install CocoaPods dependencies
+        script: |
+          flutter precache --ios
+          flutter pub get
+      - name: Install CocoaPods dependencies cleanly
         script: |
           cd ios
-          pod install
+          rm -rf Pods Podfile.lock
+          pod install --repo-update
       - name: Set up code signing settings on Xcode project
         script: xcode-project use-profiles
       - name: Build signed IPA
