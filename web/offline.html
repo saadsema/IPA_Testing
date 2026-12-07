@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline — Namaz Reminder</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #101F21;
+      color: #F2EEE5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      background: #192E2D;
+      border: 1px solid #B89A68;
+      border-radius: 20px;
+      padding: 28px;
+    }
+    h1 { color: #B89A68; margin: 0 0 10px; font-size: 1.4rem; }
+    p { color: #A3B0A1; font-size: 0.95rem; line-height: 1.5; }
+    button {
+      margin-top: 16px;
+      background: #B89A68;
+      color: #101F21;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Namaz Reminder is Offline</h1>
+    <p>Once opened online, Namaz Reminder caches your prayer engine, Hadith library, and IndexedDB records for offline use.</p>
+    <button onclick="window.location.reload()">Retry</button>
+  </div>
+</body>
+</html>

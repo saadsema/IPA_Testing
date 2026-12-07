@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namaz Reminder — Build Consistency. Stay Connected with Your Salah.</title>
+  <meta name="description" content="Official website for Namaz Reminder by MotaTaiwad Youth. Offline-first prayer timings, dedicated Fajr wake-up alarm with dismissal challenges, Salah tracker, Hadith library, and local JSON backup." />
+  <meta name="theme-color" content="#101F21" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:title" content="Namaz Reminder — Build Consistency. Stay Connected with Your Salah." />
+  <meta property="og:description" content="Download Namaz Reminder for Android, explore features, browse screenshots, and watch the complete step-by-step user guide." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="promotional-assets/website/14-app-showcase.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="promotional-assets/website/14-app-showcase.png" />
+  <style>
+    :root {
+      --midnight: #101F21;
+      --midnight-soft: #142B32;
+      --emerald: #192E2D;
+      --emerald-deep: #24413B;
+      --ivory: #F3F0E8;
+      --card: #FFFFFF;
+      --gold: #B99A65;
+      --gold-dark: #8E6E3B;
+      --sage: #A3B0A1;
+      --text: #182A2A;
+      --muted: #4A5D5D;
+      --border: #DFD8C8;
+      --radius: 18px;
+      --shadow: 0 14px 36px rgba(16, 31, 33, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--ivory);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    /* Navigation */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(16, 31, 33, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(185, 154, 101, 0.25);
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: #F8F5EE;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(185, 154, 101, 0.6);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #DCE5E2;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--midnight) !important;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700 !important;
+    }
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(185, 154, 101, 0.45);
+      color: #F8F5EE;
+      border-radius: 10px;
+      padding: 0.4rem 0.7rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, var(--midnight) 0%, var(--emerald) 60%, var(--midnight-soft) 100%);
+      color: #F8F5EE;
+      padding: 4rem 1.25rem 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: radial-gradient(circle at 25% 25%, var(--gold) 1.5px, transparent 1.5px),
+                        radial-gradient(circle at 75% 75%, var(--gold) 1.5px, transparent 1.5px);
+      background-size: 42px 42px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(185, 154, 101, 0.75);
+      overflow: hidden;
+      background: var(--midnight);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .hero-desc {
+      color: #D7E3DF;
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 1.6rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.88rem 1.45rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--midnight);
+      box-shadow: 0 8px 22px rgba(185, 154, 101, 0.32);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8F5EE;
+      border-color: rgba(185, 154, 101, 0.45);
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pill {
+      font-size: 0.8rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(185, 154, 101, 0.35);
+      color: #E8EFEA;
+    }
+    .pill-gold {
+      color: var(--gold);
+      border-color: rgba(185, 154, 101, 0.65);
+    }
+    .hero-art {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(185, 154, 101, 0.45);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+      background: var(--midnight);
+    }
+    .hero-art img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 1.25rem;
+    }
+    .section-dark {
+      background: var(--midnight);
+      color: #F8F5EE;
+    }
+    .section-emerald {
+      background: linear-gradient(180deg, var(--emerald) 0%, var(--midnight) 100%);
+      color: #F8F5EE;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.75rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0.35rem 0 0.65rem;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .section-dark .section-head p,
+    .section-emerald .section-head p {
+      color: var(--sage);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(16, 31, 33, 0.12);
+    }
+    .feature-media {
+      aspect-ratio: 16 / 9;
+      background: var(--midnight);
+      overflow: hidden;
+    }
+    .feature-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .feature-body {
+      padding: 1.25rem 1.35rem 1.4rem;
+    }
+    .feature-body h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--midnight);
+      margin-bottom: 0.4rem;
+    }
+    .feature-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Play Store Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .shot-card {
+      background: var(--emerald);
+      border: 1px solid rgba(185, 154, 101, 0.32);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      text-align: left;
+      padding: 0;
+    }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+    .shot-caption {
+      padding: 0.7rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #F2EEE5;
+      background: rgba(16, 31, 33, 0.88);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 19, 20, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold);
+      margin: 0 auto 0.85rem;
+    }
+    .lightbox-title {
+      color: #F2EEE5;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .lb-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(25, 46, 45, 0.92);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .lb-prev { left: -54px; }
+    .lb-next { right: -54px; }
+    .lb-close {
+      position: fixed;
+      top: 1.1rem;
+      right: 1.25rem;
+      background: var(--emerald);
+      color: #F2EEE5;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* User Guide Video Section */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: var(--midnight);
+      margin-bottom: 0.95rem;
+    }
+    .video-card h3 {
+      font-size: 1.15rem;
+      color: var(--midnight);
+      margin-bottom: 0.25rem;
+    }
+    .video-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .chapters-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .chapters-strip h4 {
+      color: var(--midnight);
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+    .chapters-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem 1rem;
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .chapters-list li strong { color: var(--gold-dark); }
+
+    /* Download & iOS */
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+    .dl-card {
+      background: rgba(25, 46, 45, 0.9);
+      border: 1px solid rgba(185, 154, 101, 0.42);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dl-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.45rem;
+      color: #F8F5EE;
+    }
+    .dl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .release-box {
+      background: rgba(16, 31, 33, 0.65);
+      border: 1px solid rgba(185, 154, 101, 0.25);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.9rem;
+      color: #DCE5E2;
+    }
+    .release-box ul {
+      padding-left: 1.15rem;
+      margin-top: 0.45rem;
+    }
+    .ios-card {
+      background: rgba(16, 31, 33, 0.85);
+      border: 1px solid rgba(185, 154, 101, 0.35);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+    }
+    .ios-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--emerald);
+      border: 1px solid rgba(185, 154, 101, 0.5);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    /* Install Guide */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--midnight);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+    }
+    .step-card h3 {
+      font-size: 1.02rem;
+      color: var(--midnight);
+      margin-bottom: 0.35rem;
+    }
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .security-note {
+      margin-top: 1.5rem;
+      background: #EAE4D7;
+      border-left: 4px solid var(--gold-dark);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-size: 0.92rem;
+      color: var(--midnight);
+    }
+
+    /* About & Footer */
+    .about-card {
+      background: var(--emerald);
+      border: 1px solid rgba(185, 154, 101, 0.38);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .about-card h2 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+    .about-card .tagline { color: var(--gold); font-weight: 600; margin-bottom: 0.9rem; }
+    .about-card p { color: #DCE5E2; margin-bottom: 0.65rem; }
+    .support-link {
+      display: inline-block;
+      margin-top: 0.75rem;
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(185, 154, 101, 0.55);
+    }
+    footer {
+      background: #0B1617;
+      color: var(--sage);
+      text-align: center;
+      padding: 1.4rem 1.25rem;
+      font-size: 0.86rem;
+      border-top: 1px solid rgba(185, 154, 101, 0.18);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .download-grid { grid-template-columns: 1fr; }
+      .features-grid, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .chapters-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .menu-btn { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--midnight);
+        flex-direction: column;
+        padding: 1rem 1.25rem 1.35rem;
+        border-bottom: 1px solid rgba(185, 154, 101, 0.3);
+      }
+      .nav-links.open { display: flex; }
+      .features-grid, .video-grid, .steps-grid, .chapters-list { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">
+        <img src="assets/app-icon.png" alt="Namaz Reminder icon" />
+        <span>Namaz Reminder</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#user-guide">User Guide</a></li>
+        <li><a href="#install-guide">Install Guide</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="/app/" class="nav-cta">Open App</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- A. HERO SECTION -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge-row">
+            <div class="app-icon">
+              <img src="assets/app-icon.png" alt="Namaz Reminder official app icon" />
+            </div>
+            <div>
+              <div class="eyebrow">Official Release • v1.0.0</div>
+              <div style="font-weight:700; font-size:1.15rem;">Namaz Reminder</div>
+            </div>
+          </div>
+          <h1>Build Consistency. Stay Connected with Your Salah.</h1>
+          <p class="hero-desc">
+            A calm, 100% private, offline-first Islamic companion featuring accurate local prayer timings, a dedicated Fajr wake-up alarm with dismissal challenges, daily Salah tracking, and authentic Hadith reminders.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/app/">
+              Open Namaz Reminder App (iPhone &amp; Web)
+            </a>
+            <a class="btn btn-secondary" href="android/Namaz-Reminder.apk" download="Namaz-Reminder.apk">
+              Download Android APK (68.2 MB)
+            </a>
+            <a class="btn btn-secondary" href="#user-guide">Watch User Guide</a>
+          </div>
+          <div class="hero-pills">
+            <span class="pill">iPhone Safari PWA (Add to Home Screen)</span>
+            <span class="pill">Android 7.0+ APK &amp; Chrome PWA</span>
+            <span class="pill pill-gold">No Ads • No Login • Offline-First</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="promotional-assets/website/14-app-showcase.png" alt="Namaz Reminder app showcase across Home, Fajr Alarm Challenges, and Hadith Library" />
+        </div>
+      </div>
+    </section>
+
+    <!-- B. FEATURES SECTION -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" style="color:var(--gold-dark);">Complete Feature Suite</div>
+          <h2>Everything You Need for Daily Salah</h2>
+          <p>Designed with Midnight Teal, Deep Emerald, and Warm Ivory minimalism—every feature shown below is live and verified in the app.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/02-prayer-timings.png" alt="Prayer Timings feature" /></div>
+            <div class="feature-body">
+              <h3>Prayer Timings</h3>
+              <p>All five daily prayers and Sunrise calculated locally on your device with a live next-prayer countdown.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/03-location.png" alt="Location Selection feature" /></div>
+            <div class="feature-body">
+              <h3>Location Selection</h3>
+              <p>Use one-tap GPS or search cities manually with regional calculation authorities and Hanafi/Shafi Asr options.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/04-fajr-alarm.png" alt="Fajr Wake-Up Alarm feature" /></div>
+            <div class="feature-body">
+              <h3>Fajr Wake-Up Alarm</h3>
+              <p>Dedicated Android exact alarm engine with exact Fajr, pre-Fajr offsets (10–30 min), custom sound, and snooze.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/05-alarm-tasks.png" alt="Alarm Dismissal Tasks feature" /></div>
+            <div class="feature-body">
+              <h3>Alarm Dismissal Tasks</h3>
+              <p>Choose Long Press (3s/5s/10s), Tap, Swipe, Quick Math, Shake, or Normal Dismiss so you never oversleep.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/06-notifications.png" alt="Prayer Notifications feature" /></div>
+            <div class="feature-body">
+              <h3>Prayer Notifications</h3>
+              <p>Independent per-prayer alerts, sound &amp; vibration controls, pre-prayer reminders, and Hadith notifications.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/07-salah-tracker.png" alt="Salah Tracker feature" /></div>
+            <div class="feature-body">
+              <h3>Salah Tracker</h3>
+              <p>Record all five daily prayers and Fajr preparation check-ins (wake-up, Wudu, mosque) with one tap.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/08-progress.png" alt="Daily Progress feature" /></div>
+            <div class="feature-body">
+              <h3>Daily Progress</h3>
+              <p>Track current and longest streaks, 7-day prayer rhythm, and monthly completion percentages.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/09-calendar-history.png" alt="Calendar and History feature" /></div>
+            <div class="feature-body">
+              <h3>Calendar and History</h3>
+              <p>Review your daily Salah journey over time and inspect past records kept privately on your device.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/10-hadith.png" alt="Hadith Collection feature" /></div>
+            <div class="feature-body">
+              <h3>Hadith Collection</h3>
+              <p>Read bundled offline Quranic verses and authentic Hadith with Arabic script, translation, and easy sharing.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/11-favourites.png" alt="Saved Favourites feature" /></div>
+            <div class="feature-body">
+              <h3>Favourites</h3>
+              <p>Bookmark meaningful Hadiths and reminders into your dedicated Favourites collection for daily reflection.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/12-settings.png" alt="App Settings feature" /></div>
+            <div class="feature-body">
+              <h3>Settings</h3>
+              <p>Switch cleanly between System, Light Warm Ivory, and Dark Midnight Teal themes with zero account clutter.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-media"><img loading="lazy" src="promotional-assets/website/13-backup-restore.png" alt="Backup and Restore feature" /></div>
+            <div class="feature-body">
+              <h3>Backup and Restore</h3>
+              <p>Export and restore your complete local Salah history and preferences using validated JSON backups.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. APP SCREENSHOTS GALLERY -->
+    <section class="section section-dark" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Promotional Gallery</div>
+          <h2>App Screenshots</h2>
+          <p>Tap any Play Store screenshot to inspect the real Namaz Reminder interface in full detail.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <button class="shot-card" data-index="0"><img loading="lazy" src="promotional-assets/play-store/01-home.png" alt="01 Home Dashboard" /><div class="shot-caption">01 • Home Dashboard</div></button>
+          <button class="shot-card" data-index="1"><img loading="lazy" src="promotional-assets/play-store/02-prayer-timings.png" alt="02 Prayer Timings" /><div class="shot-caption">02 • Prayer Timings</div></button>
+          <button class="shot-card" data-index="2"><img loading="lazy" src="promotional-assets/play-store/03-location.png" alt="03 Location Settings" /><div class="shot-caption">03 • Location Settings</div></button>
+          <button class="shot-card" data-index="3"><img loading="lazy" src="promotional-assets/play-store/04-fajr-alarm.png" alt="04 Fajr Wake-Up Alarm" /><div class="shot-caption">04 • Fajr Wake-Up Alarm</div></button>
+          <button class="shot-card" data-index="4"><img loading="lazy" src="promotional-assets/play-store/05-alarm-tasks.png" alt="05 Alarm Dismissal Tasks" /><div class="shot-caption">05 • Dismissal Tasks</div></button>
+          <button class="shot-card" data-index="5"><img loading="lazy" src="promotional-assets/play-store/06-notifications.png" alt="06 Prayer Notifications" /><div class="shot-caption">06 • Prayer Notifications</div></button>
+          <button class="shot-card" data-index="6"><img loading="lazy" src="promotional-assets/play-store/07-salah-tracker.png" alt="07 Salah Tracker" /><div class="shot-caption">07 • Salah Tracker</div></button>
+          <button class="shot-card" data-index="7"><img loading="lazy" src="promotional-assets/play-store/08-progress.png" alt="08 Daily Progress" /><div class="shot-caption">08 • Daily Progress</div></button>
+          <button class="shot-card" data-index="8"><img loading="lazy" src="promotional-assets/play-store/09-calendar-history.png" alt="09 Calendar and History" /><div class="shot-caption">09 • Calendar &amp; History</div></button>
+          <button class="shot-card" data-index="9"><img loading="lazy" src="promotional-assets/play-store/10-hadith.png" alt="10 Hadith Collection" /><div class="shot-caption">10 • Hadith Collection</div></button>
+          <button class="shot-card" data-index="10"><img loading="lazy" src="promotional-assets/play-store/11-favourites.png" alt="11 Saved Favourites" /><div class="shot-caption">11 • Saved Favourites</div></button>
+          <button class="shot-card" data-index="11"><img loading="lazy" src="promotional-assets/play-store/12-settings.png" alt="12 App Settings" /><div class="shot-caption">12 • App Settings</div></button>
+          <button class="shot-card" data-index="12"><img loading="lazy" src="promotional-assets/play-store/13-backup-restore.png" alt="13 Backup and Restore" /><div class="shot-caption">13 • Backup &amp; Restore</div></button>
+          <button class="shot-card" data-index="13"><img loading="lazy" src="promotional-assets/play-store/14-app-showcase.png" alt="14 Complete App Showcase" /><div class="shot-caption">14 • App Showcase</div></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. COMPLETE USER GUIDE SECTION -->
+    <section class="section" id="user-guide">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" style="color:var(--gold-dark);">Official Video Tutorials</div>
+          <h2>Learn How to Use Namaz Reminder</h2>
+          <p>Step-by-step walkthroughs recorded directly on the live application, available in both English and Hinglish with synced on-screen captions.</p>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <video controls preload="none" poster="media/namaz-reminder-user-guide-poster.png">
+              <source src="media/namaz-reminder-user-guide-en.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+            <h3>Complete User Guide — English</h3>
+            <p>Full 11-chapter walkthrough (3m 32s) covering onboarding, prayer timings, Fajr alarm challenges, Salah tracker, Hadith library, and JSON backup.</p>
+          </div>
+
+          <div class="video-card">
+            <video controls preload="none" poster="media/namaz-reminder-user-guide-poster.png">
+              <source src="media/namaz-reminder-user-guide-hi.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+            <h3>Complete User Guide — Hinglish</h3>
+            <p>Aasan Hinglish mein poora step-by-step tutorial (3m 43s) setup se lekar Fajr alarm, Salah tracker, aur backup tak.</p>
+          </div>
+        </div>
+
+        <div class="chapters-strip">
+          <h4>Chapters Covered in Both Tutorials</h4>
+          <ul class="chapters-list">
+            <li><strong>01</strong> Introduction &amp; Privacy</li>
+            <li><strong>02</strong> 5-Step Onboarding</li>
+            <li><strong>03</strong> Home &amp; Prayer Timings</li>
+            <li><strong>04</strong> Location &amp; Madhab</li>
+            <li><strong>05</strong> Fajr Wake-Up Alarm</li>
+            <li><strong>06</strong> Alarm Dismissal Tasks</li>
+            <li><strong>07</strong> Prayer Notifications</li>
+            <li><strong>08</strong> My Salah Tracker</li>
+            <li><strong>09</strong> Progress &amp; Calendar</li>
+            <li><strong>10</strong> Hadith &amp; Favourites</li>
+            <li><strong>11</strong> Theme &amp; JSON Backup</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. DOWNLOAD SECTION -->
+    <section class="section section-emerald" id="download">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Official Distribution</div>
+          <h2>Download Namaz Reminder</h2>
+          <p>Get the latest verified Android APK directly from the official MotaTaiwad Youth release page.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-card">
+            <div>
+              <div class="eyebrow">Android Release</div>
+              <h3>Namaz Reminder for Android</h3>
+              <div class="dl-meta">
+                <span class="pill">Version 1.0.0 (Build 1)</span>
+                <span class="pill">File Size: 68.2 MB</span>
+                <span class="pill">Android 7.0+ (API 24+)</span>
+              </div>
+              <div class="release-box">
+                <strong>Release Notes (v1.0.0):</strong>
+                <ul>
+                  <li>Offline prayer timetable engine with 10 calculation authorities and Hanafi/Shafi Asr timing.</li>
+                  <li>Native Android <code>AlarmManager.setAlarmClock()</code> Fajr wake-up alarm with 5 dismissal challenges.</li>
+                  <li>Per-prayer notifications, Salah tracker, streak insights, Hadith library, and JSON backup/restore.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="android/Namaz-Reminder.apk" download="Namaz-Reminder.apk">
+                Download Namaz-Reminder.apk (v1.0.0)
+              </a>
+            </div>
+          </div>
+
+          <div class="ios-card" style="text-align:left; align-items:flex-start;">
+            <div class="ios-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.15-.52 2.82-1.33z"/>
+              </svg>
+            </div>
+            <span class="pill pill-gold" style="margin-bottom:0.75rem;">iPhone Web App (PWA)</span>
+            <h3 style="margin-bottom:0.45rem;">Install on iPhone (Safari)</h3>
+            <p style="color:var(--sage); font-size:0.9rem; margin-bottom:0.85rem;">
+              No MacBook, Xcode, Apple Developer account, or IPA required:
+            </p>
+            <ol style="color:#DCE5E2; font-size:0.88rem; padding-left:1.2rem; margin-bottom:1.25rem;">
+              <li>Open <strong>Namaz Reminder</strong> in <strong>Safari</strong>.</li>
+              <li>Tap the <strong>Share</strong> button at the bottom.</li>
+              <li>Select <strong>Add to Home Screen</strong>.</li>
+              <li>Enable <strong>Open as Web App</strong> (if shown) and tap <strong>Add</strong>.</li>
+              <li>Launch <strong>Namaz</strong> from your Home Screen.</li>
+            </ol>
+            <a class="btn btn-primary" href="/app/" style="width:100%;">Open App in Safari</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. INSTALLATION GUIDE -->
+    <section class="section" id="install-guide">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" style="color:var(--gold-dark);">Android Setup</div>
+          <h2>Installation Guide</h2>
+          <p>Follow these simple steps to install Namaz Reminder safely on your Android phone.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Download the APK</h3>
+            <p>Tap <strong>Download Namaz-Reminder.apk</strong> above to save the latest verified installer (68.2 MB) to your phone.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Open the Downloaded File</h3>
+            <p>Open your browser Downloads or Files app and tap <code>Namaz-Reminder.apk</code>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Allow Installation if Requested</h3>
+            <p>If Android prompts you, enable <strong>Allow from this source</strong> for your browser or file manager.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3>Complete Installation</h3>
+            <p>Tap <strong>Install</strong> and wait a few seconds for Android to verify and install Namaz Reminder.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">5</span>
+            <h3>Open Namaz Reminder</h3>
+            <p>Launch the app and enter your optional name during the quick 5-step onboarding.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">6</span>
+            <h3>Configure Location &amp; Permissions</h3>
+            <p>Select your city, calculation method, and grant notification &amp; exact alarm permissions for reliable Fajr alerts.</p>
+          </div>
+        </div>
+
+        <div class="security-note">
+          <strong>Official Download Notice:</strong> Always download the Namaz Reminder APK only from this official website to ensure you receive an authentic, unmodified build. Android users can also install the web app directly from Chrome or Edge via <strong><a href="/app/">/app/</a> → Menu → Install app</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section class="section" id="privacy" style="padding-top:0;">
+      <div class="container">
+        <div class="security-note" style="background:var(--card); border:1px solid var(--border); border-left:4px solid var(--emerald); padding:1.5rem;">
+          <h3 style="color:var(--midnight); margin-bottom:0.45rem;">Privacy Policy &amp; Browser Limitations</h3>
+          <p style="font-size:0.92rem; color:var(--muted); margin-bottom:0.45rem;">
+            <strong>100% Local &amp; Private:</strong> Namaz Reminder requires no account, no login, and no cloud database. Your prayer settings, Salah history, Fajr records, and favourite Hadiths are stored solely on your device (SQLite on Android, IndexedDB in the PWA).
+          </p>
+          <p style="font-size:0.92rem; color:var(--muted);">
+            <strong>Web Notification Note:</strong> Browsers cannot guarantee Android-style background <code>AlarmManager</code> wake-up alarms when closed. For guaranteed lock-screen Fajr alarms, Android users should install the native APK above.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. ABOUT SECTION -->
+    <section class="section section-dark" id="about">
+      <div class="container">
+        <div class="about-card">
+          <div class="eyebrow" style="margin-bottom:0.4rem;">About &amp; Support</div>
+          <h2>Namaz Reminder</h2>
+          <div class="tagline">Build Consistency. Stay Connected with Your Salah.</div>
+          <p><strong>Developed by MotaTaiwad Youth</strong></p>
+          <p>Built as a privacy-first, ad-free Islamic lifestyle companion so every Muslim can stay mindful of daily prayer times without distractions.</p>
+          <p style="margin-top:1rem;">
+            Support &amp; feedback:
+            <a class="support-link" href="mailto:saadsema41@gmail.com">saadsema41@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Namaz Reminder • Developed by MotaTaiwad Youth • Support: <a href="mailto:saadsema41@gmail.com" style="color:var(--gold); text-decoration:none;">saadsema41@gmail.com</a>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <button class="lb-close" id="lbClose" aria-label="Close preview">Close</button>
+    <div class="lightbox-inner">
+      <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous screenshot">&#8249;</button>
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-title" id="lbTitle"></div>
+      <button class="lb-btn lb-next" id="lbNext" aria-label="Next screenshot">&#8250;</button>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Gallery Lightbox
+    const cards = Array.from(document.querySelectorAll(".shot-card"));
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    let currentIdx = 0;
+
+    function showSlide(idx) {
+      currentIdx = (idx + cards.length) % cards.length;
+      const img = cards[currentIdx].querySelector("img");
+      const cap = cards[currentIdx].querySelector(".shot-caption").textContent;
+      lbImg.src = img.getAttribute("src");
+      lbImg.alt = img.getAttribute("alt");
+      lbTitle.textContent = cap;
+      lightbox.classList.add("open");
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener("click", () => showSlide(idx));
+    });
+    document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    document.getElementById("lbPrev").addEventListener("click", () => showSlide(currentIdx - 1));
+    document.getElementById("lbNext").addEventListener("click", () => showSlide(currentIdx + 1));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") lightbox.classList.remove("open");
+      if (e.key === "ArrowLeft") showSlide(currentIdx - 1);
+      if (e.key === "ArrowRight") showSlide(currentIdx + 1);
+    });
+  </script>
+</body>
+</html>

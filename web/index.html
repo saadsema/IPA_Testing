@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF" />
+  <meta charset="UTF-8" />
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Namaz Reminder</title>
+  <meta name="description" content="Namaz Reminder — Private, offline-first Islamic companion for daily Salah, prayer timings, and authentic Hadith." />
+  <meta name="theme-color" content="#101F21" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Namaz" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background-color: #101F21;
+      overscroll-behavior: none;
+    }
+  </style>
+  <script>
+    // IndexedDB v1 persistence engine with localStorage fallback
+    (function () {
+      const DB_NAME = 'namaz_reminder_db';
+      const DB_VERSION = 1;
+      const STORES = ['kv', 'daily_prayer_records', 'fajr_records', 'reminder_favourites'];
+      let dbPromise = null;
+
+      function openDb() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            resolve(null);
+            return;
+          }
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            for (const s of STORES) {
+              if (!db.objectStoreNames.contains(s)) {
+                db.createObjectStore(s);
+              }
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+        return dbPromise;
+      }
+
+      window.namazIdb = {
+        async get(store, key) {
+          const db = await openDb();
+          if (!db) return localStorage.getItem(store + ':' + key);
+          return new Promise((resolve) => {
+            const tx = db.transaction(store, 'readonly');
+            const req = tx.objectStore(store).get(key);
+            req.onsuccess = () => resolve(req.result ?? null);
+            req.onerror = () => resolve(null);
+          });
+        },
+        async put(store, key, val) {
+          const db = await openDb();
+          if (!db) {
+            localStorage.setItem(store + ':' + key, val);
+            return true;
+          }
+          return new Promise((resolve) => {
+            const tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).put(val, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          });
+        },
+        async del(store, key) {
+          const db = await openDb();
+          if (!db) {
+            localStorage.removeItem(store + ':' + key);
+            return true;
+          }
+          return new Promise((resolve) => {
+            const tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).delete(key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          });
+        },
+        async getAll(store) {
+          const db = await openDb();
+          if (!db) {
+            const out = [];
+            const prefix = store + ':';
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (k && k.startsWith(prefix)) out.push(localStorage.getItem(k));
+            }
+            return JSON.stringify(out);
+          }
+          return new Promise((resolve) => {
+            const tx = db.transaction(store, 'readonly');
+            const req = tx.objectStore(store).getAll();
+            req.onsuccess = () => resolve(JSON.stringify(req.result || []));
+            req.onerror = () => resolve('[]');
+          });
+        },
+        async clear(store) {
+          const db = await openDb();
+          if (!db) return true;
+          return new Promise((resolve) => {
+            const tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).clear();
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          });
+        }
+      };
+
+      window.namazWebDownload = function (filename, content) {
+        const blob = new Blob([content], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+
+      window.namazWebPickJson = function () {
+        return new Promise((resolve) => {
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.accept = '.json,application/json';
+          input.onchange = () => {
+            const file = input.files && input.files[0];
+            if (!file) { resolve(null); return; }
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result || ''));
+            reader.onerror = () => resolve(null);
+            reader.readAsText(file);
+          };
+          input.oncancel = () => resolve(null);
+          input.click();
+        });
+      };
+
+      window.namazWebNotif = {
+        isGranted() {
+          return typeof Notification !== 'undefined' && Notification.permission === 'granted';
+        },
+        async requestPermission() {
+          if (typeof Notification === 'undefined') return false;
+          const res = await Notification.requestPermission();
+          return res === 'granted';
+        },
+        async show(title, body) {
+          if (!this.isGranted()) return false;
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration('/app/');
+            if (reg) {
+              await reg.showNotification(title, {
+                body,
+                icon: '/app/icons/Icon-192.png',
+                badge: '/app/icons/Icon-192.png'
+              });
+              return true;
+            }
+          }
+          new Notification(title, { body, icon: '/app/icons/Icon-192.png' });
+          return true;
+        }
+      };
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(() => {});
+        });
+      }
+    })();
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
