@@ -1,0 +1,93 @@
+name: iOS IPA Build (Unsigned)
+
+on:
+  push:
+    branches:
+      - feature/native-ios-support
+  workflow_dispatch:
+
+jobs:
+  build-ios-ipa:
+    name: Build Unsigned iOS IPA
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Print environment versions
+        run: |
+          flutter --version
+          pod --version
+          ruby --version
+          xcodebuild -version
+
+      - name: Run flutter pub get
+        run: flutter pub get
+
+      - name: Install CocoaPods dependencies
+        working-directory: ios
+        run: |
+          rm -rf Pods Podfile.lock
+          pod install || pod install --repo-update
+
+      - name: Verify Podfile.lock and Pods/Manifest.lock match
+        run: |
+          if [ ! -f ios/Podfile.lock ] || [ ! -f ios/Pods/Manifest.lock ]; then
+            echo "::error::Missing ios/Podfile.lock or ios/Pods/Manifest.lock"
+            exit 1
+          fi
+          if ! cmp -s ios/Podfile.lock ios/Pods/Manifest.lock; then
+            echo "::error::ios/Podfile.lock and ios/Pods/Manifest.lock are out of sync!"
+            diff -u ios/Podfile.lock ios/Pods/Manifest.lock || true
+            exit 1
+          fi
+          echo "Verified: ios/Podfile.lock and ios/Pods/Manifest.lock are identical."
+
+      - name: Build unsigned iOS release
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee /tmp/ios_build.log
+
+      - name: Upload iOS build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-failure-log
+          path: /tmp/ios_build.log
+
+      - name: Package and verify unsigned IPA
+        working-directory: build/ios/iphoneos
+        run: |
+          if [ ! -d "Runner.app" ]; then
+            echo "::error::Runner.app not found in build/ios/iphoneos"
+            exit 1
+          fi
+          rm -rf Payload NamazReminder-unsigned.ipa
+          mkdir -p Payload
+          cp -R Runner.app Payload/
+          zip -r -9 NamazReminder-unsigned.ipa Payload
+
+          echo "=== Verify ZIP integrity ==="
+          unzip -t NamazReminder-unsigned.ipa > /dev/null
+
+          echo "=== Verify Payload/Runner.app exists in IPA ==="
+          unzip -l NamazReminder-unsigned.ipa | grep -q "Payload/Runner.app/Info.plist"
+
+          echo "=== Verify Bundle Identifier and Display Name ==="
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" Payload/Runner.app/Info.plist)
+          DISPLAY_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" Payload/Runner.app/Info.plist)
+          echo "CFBundleIdentifier: $BUNDLE_ID"
+          echo "CFBundleDisplayName: $DISPLAY_NAME"
+          ls -lh NamazReminder-unsigned.ipa
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NamazReminder-unsigned-ipa
+          path: build/ios/iphoneos/NamazReminder-unsigned.ipa
+          if-no-files-found: error
